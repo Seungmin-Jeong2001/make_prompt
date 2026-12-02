@@ -5,16 +5,16 @@ require "rdoc/markup/to_html"
 
 root = File.expand_path("..", __dir__)
 output = File.join(root, "dist")
-readme = File.join(root, "README.md")
+guide_source = File.join(root, "docs", "guide.md")
 options = RDoc::Options.new
 options.pipe = true
 options.output_decoration = false
-guide = RDoc::Markdown.parse(File.read(readme, encoding: "UTF-8"))
+guide = RDoc::Markdown.parse(File.read(guide_source, encoding: "UTF-8"))
                       .accept(RDoc::Markup::ToHtml.new(options))
 
 FileUtils.rm_rf(output)
 FileUtils.cp_r(File.join(root, "public"), output)
-FileUtils.cp(readme, output)
+FileUtils.cp(guide_source, output)
 File.write(File.join(output, "guide.html"), <<~HTML, encoding: "UTF-8")
   <!doctype html>
   <html lang="ko">
@@ -35,7 +35,7 @@ File.write(File.join(output, "guide.html"), <<~HTML, encoding: "UTF-8")
     <main class="shell guide-shell">
       <article class="card guide-content">
         #{guide}
-        <p class="guide-source"><a href="./README.md" download>README.md 내려받기</a></p>
+        <p class="guide-source"><a href="./guide.md" download>사용법 Markdown 내려받기</a></p>
       </article>
     </main>
   </body>
